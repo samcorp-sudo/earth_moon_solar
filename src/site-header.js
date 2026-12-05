@@ -4,6 +4,7 @@ import { arrowUpRight } from "./ui-icons.js";
 const links = [
   ["planet", "/", "Earth"],
   ["analog3d", "/analog-3d.html", "3D Lab"],
+  ["guide", "/guide.html", "Guide"],
   ["about", "/about.html", "About"],
   ["subscribe", "/about.html#subscribe", "Subscribe"],
   ["resources", "/resources.html", "Resources"],

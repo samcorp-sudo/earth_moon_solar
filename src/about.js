@@ -29,7 +29,9 @@ app.innerHTML = `
           <p>The experience is designed to make it easy to look around, notice patterns, and stay curious about the world beyond your own horizon.</p>
           <div class="resources-links">
             <a href="/">Explore Earth <span aria-hidden="true">↗</span></a>
+            <a href="/guide.html">How to use the atlas <span aria-hidden="true">↗</span></a>
             <a href="/resources.html">View resources and credits <span aria-hidden="true">↗</span></a>
+            <a href="/privacy.html">Privacy and cookies <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

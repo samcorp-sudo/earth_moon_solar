@@ -7,6 +7,8 @@ export default defineConfig({
       input: {
         earth: "index.html",
         analog3d: "analog-3d.html",
+        guide: "guide.html",
+        privacy: "privacy.html",
         about: "about.html",
         resources: "resources.html",
         devs: "devs.html",

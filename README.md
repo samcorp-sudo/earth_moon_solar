@@ -36,6 +36,13 @@ Open `/analog-3d.html` for an interactive terrain analysis workspace.
 
 Mars imagery in the Lab is a color surface reference, not a Mars elevation model. Local soil, nutrient, wind, and temperature measurements are not bundled and must come from verified field or station observations.
 
+### Field guide and privacy
+
+- `/guide.html` — tutorials for navigating the atlas, comparing analogs, and using the 3D Lab.
+- `/privacy.html` — cookie, browser-storage, hosting-log, uploaded-model, and optional subscription information.
+
+The application does not set or read cookies for analytics, advertising, or login. A temporary page-transition effect uses tab-scoped `sessionStorage`. Hosting providers may keep ordinary request logs. If email subscriptions are enabled, the configured HTTPS endpoint receives the submitted email and topic.
+
 ### Other pages
 
 - `/about.html` — project purpose and controls.
@@ -89,7 +96,7 @@ To enable email subscriptions, set the build-time environment variable `VITE_SUB
 
 **NASA data:** The project bundles NASA-derived Earth and Moon imagery/elevation and NASA/JPL orbital samples where noted. Planet imagery and terrain presets are visualization aids; they are not navigation products or live measurements.
 
-**3D Lab measurements:** Procedural and uploaded geometry are not automatically associated with real soil chemistry or station weather. The environment panel separates general planetary context from local measurements that remain unavailable until verified source data is added.
+**3D Lab measurements:** NASA elevation data drives the Earth and Moon relief views. Mars is shown with a color texture, not an elevation model. Uploaded geometry is not automatically associated with real soil chemistry or station weather. The environment panel separates general planetary context from local measurements that remain unavailable until verified source data is added.
 
 The experience is intended for exploration and education, not navigation or precise observation. See [source credits](CREDITS.md) for imagery and asset details.
 
@@ -104,6 +111,8 @@ The project uses JavaScript modules, Three.js, and Vite. The published entry poi
 | `src/analog-data.js` | Analog-site coordinates, targets, mission factors, and limitations |
 | `src/analog-3d.js` | Terrain generation, model upload, and 3D analysis tools |
 | `src/analog-3d.css` | Responsive 3D Lab layout |
+| `src/guide.js` | User tutorials for the atlas and 3D Lab |
+| `src/privacy.js` | Privacy and cookie information |
 | `src/devs.js` | Tala Voyager 3 team page |
 | `src/resources.js` | Public resources, attribution, copyright, and license page |
 | `public/` | Earth, Moon, Mars, analog-site, orbital, and star assets |
