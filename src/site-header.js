@@ -3,6 +3,7 @@ import "./site-header.css";
 import { arrowUpRight } from "./ui-icons.js";
 const links = [
   ["planet", "/", "Earth"],
+  ["analog3d", "/analog-3d.html", "3D Lab"],
   ["about", "/about.html", "About"],
   ["subscribe", "/about.html#subscribe", "Subscribe"],
   ["resources", "/resources.html", "Resources"],

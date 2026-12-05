@@ -1,20 +1,49 @@
-# Earth Explorer
+# Terra Sync / Earth Explorer
 
-Explore our home planet with an interactive globe, photographic imagery, and adjustable sunlight—all in your browser.
+Explore Earth through an interactive globe and investigate real-world analog sites that help prepare for lunar and Martian exploration—all in your browser.
 
-A Three.js experience by **[Ethan Rogers](https://x.com/ethanplusai)**, focused on Earth's continents, oceans, clouds, and night lights.
+The project combines Three.js visualization, NASA-derived imagery and elevation data, planetary mission context, and a dedicated 3D terrain analysis workspace.
 
 **[Explore earth.ethanplus.ai](https://earth.ethanplus.ai)** · [Run locally](#run-locally) · [Resources & credits](resources.html) · [Data & credits](CREDITS.md) · [MIT license](LICENSE)
 
 ![Interactive Earth with illuminated oceans, clouds, and terrain](docs/preview.png)
 
-## Explore Earth
+## Explore the experience
 
-Rotate the photographic globe and zoom toward mountains and coastlines. Earth imagery, relief, clouds, atmosphere, and night lights are available in the single Earth experience.
+### Earth analog atlas
 
-The star field uses measured star positions. Desktop and phone layouts include labeled controls, touch interaction, and support for reduced-motion preferences.
+The home page presents an interactive Earth globe with nine field analog sites. Each pinned site connects Earth geography with a Moon or Mars target and explains the useful analogy, mission tests, and limitations.
 
-The published site includes the Earth experience, team page, and Resources page. The legacy `/moon.html` and `/solar.html` routes redirect to Earth. Their old source files and data assets remain in the repository but are not loaded by the published experience.
+- Rotate, zoom, and select analog locations.
+- Compare the Earth site with a planetary surface reference.
+- Read source-backed mission factors and comparison limits.
+- Use desktop or mobile controls.
+- Search page content and jump directly to matches.
+
+### Analog 3D Lab
+
+Open `/analog-3d.html` for an interactive terrain analysis workspace.
+
+- Render a NASA-derived Earth elevation surface.
+- Render the bundled NASA LRO/LOLA Moon elevation map.
+- View the bundled Mars surface texture.
+- Choose balanced, natural, or exaggerated relief.
+- Toggle auto-rotation, grid, and wireframe modes.
+- Upload GLB, GLTF, OBJ, STL, or PLY models.
+- Inspect vertex count, triangle count, and model scale.
+- Review soil/surface, nutrient, atmospheric gas, wind, and temperature context.
+- Capture the current model view as a PNG.
+
+Mars imagery in the Lab is a color surface reference, not a Mars elevation model. Local soil, nutrient, wind, and temperature measurements are not bundled and must come from verified field or station observations.
+
+### Other pages
+
+- `/about.html` — project purpose and controls.
+- `/devs.html` — Tala Voyager 3 team and project principles.
+- `/resources.html` — imagery, data, attribution, copyright, and license details.
+- `/moon.html` and `/solar.html` — retained routes and legacy assets.
+
+The star field uses the bundled HYG catalog. Desktop and phone layouts include labeled controls, touch interaction, and support for reduced-motion preferences.
 
 ## Run locally
 
@@ -34,7 +63,8 @@ The explorer itself needs no accounts, API keys, or environment variables. All i
 ### Controls
 
 - **Earth:** drag to rotate and scroll or pinch to zoom.
-- **On phones:** open **View controls** for globe controls. **Explore** opens Earth and source notes.
+- **Analog 3D Lab:** drag to orbit, scroll or pinch to zoom, and right-drag or two-finger controls to pan as supported.
+- **On phones:** open the page navigation menu and use the responsive control panels.
 
 ## Build and deploy
 
@@ -57,6 +87,10 @@ To enable email subscriptions, set the build-time environment variable `VITE_SUB
 
 **Surfaces and lighting:** Earth imagery is a static composite, not live weather or observation data. Sunlight, cloud motion, terrain shading, and city brightness are adjusted for exploration.
 
+**NASA data:** The project bundles NASA-derived Earth and Moon imagery/elevation and NASA/JPL orbital samples where noted. Planet imagery and terrain presets are visualization aids; they are not navigation products or live measurements.
+
+**3D Lab measurements:** Procedural and uploaded geometry are not automatically associated with real soil chemistry or station weather. The environment panel separates general planetary context from local measurements that remain unavailable until verified source data is added.
+
 The experience is intended for exploration and education, not navigation or precise observation. See [source credits](CREDITS.md) for imagery and asset details.
 
 ## Development
@@ -67,8 +101,12 @@ The project uses JavaScript modules, Three.js, and Vite. The published entry poi
 | --- | --- |
 | `src/main.js` | Earth views and controls |
 | `src/scene.js` | Shared Earth rendering and lighting |
+| `src/analog-data.js` | Analog-site coordinates, targets, mission factors, and limitations |
+| `src/analog-3d.js` | Terrain generation, model upload, and 3D analysis tools |
+| `src/analog-3d.css` | Responsive 3D Lab layout |
+| `src/devs.js` | Tala Voyager 3 team page |
 | `src/resources.js` | Public resources, attribution, copyright, and license page |
-| `public/` | Earth imagery and retained legacy assets |
+| `public/` | Earth, Moon, Mars, analog-site, orbital, and star assets |
 
 Run the unit checks with `npm test`. For browser checks, install Chromium and start the development server:
 

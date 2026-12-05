@@ -6,6 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         earth: "index.html",
+        analog3d: "analog-3d.html",
         about: "about.html",
         resources: "resources.html",
         devs: "devs.html",
